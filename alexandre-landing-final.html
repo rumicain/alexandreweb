@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexandre Copreau - Personal Shopper Inmobiliario Exclusivo | España & Francia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-velvet': '#001F3F',
+                        'navy-deep': '#0A1F44',
+                        'golden': '#D4AF37',
+                        'golden-subtle': '#C39953',
+                        'text-dark': '#1a1a1a',
+                        'bg-light': '#f8f9fa'
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'nunito': ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        .lang-btn.active {
+            color: #D4AF37;
+            font-weight: 700;
+        }
+        [data-lang] {
+            display: none;
+        }
+        [data-lang].active {
+            display: block;
+        }
+        [data-lang].active.inline {
+            display: inline;
+        }
+        /* Fix for spans inside buttons/labels */
+        button [data-lang],
+        label [data-lang],
+        a [data-lang] {
+            display: none;
+        }
+        button [data-lang].active,
+        label [data-lang].active,
+        a [data-lang].active {
+            display: inline;
+        }
+    </style>
+</head>
+<body class="bg-white text-text-dark antialiased">
+    
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-navy-velvet font-playfair">
+                    AC
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#inicio" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="es">Inicio</a>
+                    <a href="#inicio" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="en">Home</a>
+                    <a href="#inicio" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="fr">Accueil</a>
+                    
+                    <a href="#sobre-mi" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="es">Sobre mí</a>
+                    <a href="#sobre-mi" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="en">About</a>
+                    <a href="#sobre-mi" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="fr">À propos</a>
+                    
+                    <a href="#ventajas" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="es">Ventajas</a>
+                    <a href="#ventajas" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="en">Benefits</a>
+                    <a href="#ventajas" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="fr">Avantages</a>
+                    
+                    <a href="#proceso" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="es">Proceso</a>
+                    <a href="#proceso" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="en">Process</a>
+                    <a href="#proceso" class="text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" data-lang="fr">Processus</a>
+                    
+                    <!-- Language Selector -->
+                    <div class="flex items-center space-x-2 border-l border-gray-300 pl-6">
+                        <button onclick="changeLanguage('es')" class="lang-btn text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" id="lang-es">ES</button>
+                        <span class="text-gray-400">|</span>
+                        <button onclick="changeLanguage('en')" class="lang-btn text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" id="lang-en">EN</button>
+                        <span class="text-gray-400">|</span>
+                        <button onclick="changeLanguage('fr')" class="lang-btn text-gray-700 hover:text-navy-velvet transition font-semibold text-sm" id="lang-fr">FR</button>
+                    </div>
+                    
+                    <a href="#contacto" class="bg-navy-velvet text-white px-5 py-2 rounded-md hover:bg-golden transition font-semibold text-sm" data-lang="es">
+                        Contacto
+                    </a>
+                    <a href="#contacto" class="bg-navy-velvet text-white px-5 py-2 rounded-md hover:bg-golden transition font-semibold text-sm" data-lang="en">
+                        Contact
+                    </a>
+                    <a href="#contacto" class="bg-navy-velvet text-white px-5 py-2 rounded-md hover:bg-golden transition font-semibold text-sm" data-lang="fr">
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-28 pb-16 px-6 bg-white">
+        <div class="container mx-auto max-w-5xl text-center">
+            <!-- Spanish -->
+            <h1 class="text-4xl md:text-5xl font-bold text-navy-velvet mb-6 leading-tight font-playfair" data-lang="es">
+                Tu personal shopper inmobiliario exclusivo<br/>en España y Francia
+            </h1>
+            <p class="text-lg md:text-xl text-gray-700 mb-10 max-w-4xl mx-auto leading-relaxed font-nunito" data-lang="es">
+                De más de 10 años cerrando acuerdos multimillonarios en vinos de lujo internacionales a proteger tus intereses como comprador en Madrid y París. Trabajo solo para ti, sin cartera propia ni conflictos de interés.
+            </p>
+            
+            <!-- English -->
+            <h1 class="text-4xl md:text-5xl font-bold text-navy-velvet mb-6 leading-tight font-playfair" data-lang="en">
+                Your exclusive real estate personal shopper<br/>in Spain and France
+            </h1>
+            <p class="text-lg md:text-xl text-gray-700 mb-10 max-w-4xl mx-auto leading-relaxed font-nunito" data-lang="en">
+                From over 10 years closing multimillion-dollar deals in international luxury wines to protecting your interests as a buyer in Madrid and Paris. I work exclusively for you, with no portfolio of my own and no conflicts of interest.
+            </p>
+            
+            <!-- French -->
+            <h1 class="text-4xl md:text-5xl font-bold text-navy-velvet mb-6 leading-tight font-playfair" data-lang="fr">
+                Votre personal shopper immobilier exclusif<br/>en Espagne et en France
+            </h1>
+            <p class="text-lg md:text-xl text-gray-700 mb-10 max-w-4xl mx-auto leading-relaxed font-nunito" data-lang="fr">
+                De plus de 10 ans de conclusion d'accords multimillionnaires dans les vins de luxe internationaux à la protection de vos intérêts en tant qu'acheteur à Madrid et Paris. Je travaille exclusivement pour vous, sans portefeuille propre ni conflits d'intérêts.
+            </p>
+            
+            <div class="bg-white border-l-4 border-golden p-8 mb-8 max-w-4xl mx-auto text-left shadow-md rounded-r-lg">
+                <!-- Spanish -->
+                <div data-lang="es">
+                    <h2 class="text-2xl font-bold text-navy-velvet mb-4 font-playfair">
+                        El gran problema que nadie te cuenta
+                    </h2>
+                    <p class="text-base text-gray-700 mb-4 leading-relaxed">
+                        Imagina invertir cientos de miles de euros en la casa de tus sueños… solo para descubrir que has pagado un 15-20 % más de lo justo, que hay cargas ocultas que cuestan miles en impuestos o reformas inesperadas, o que la burocracia española o francesa te ha robado meses de tranquilidad.
+                    </p>
+                    <p class="text-base text-gray-700 mb-4 leading-relaxed">
+                        Has abierto portales inmobiliarios infinitos, has visitado decenas de propiedades que no encajan, has confiado en agentes que en realidad trabajan para el vendedor (y cobran doble comisión), o incluso has pedido consejo a amigos… y siempre terminas frustrado, agotado y dudando si realmente has tomado la mejor decisión.
+                    </p>
+                    <p class="text-base text-gray-700 mb-5 leading-relaxed">
+                        El tiempo perdido duele: semanas que podrías haber dedicado a tu familia, tu negocio o simplemente a disfrutar la vida. El dinero perdido duele más: sobreprecios silenciosos, comisiones ocultas, errores fiscales costosos. Y el estrés emocional duele peor: la ilusión se convierte en ansiedad, y terminas desistiendo o conformándote con menos.
+                    </p>
+                    <div class="bg-navy-velvet text-white p-6 rounded-lg">
+                        <p class="text-lg font-bold mb-2">
+                            Yo cambio eso para siempre.
+                        </p>
+                        <p class="text-base leading-relaxed">
+                            Con mi representación exclusiva del comprador, accedes a propiedades off-market que nadie más ve, ahorras un 10-15 % real en precio negociado, eliminas riesgos legales y técnicos con revisiones exhaustivas, y recuperas tu tiempo y paz mental.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- English -->
+                <div data-lang="en">
+                    <h2 class="text-2xl font-bold text-navy-velvet mb-4 font-playfair">
+                        The big problem no one tells you about
+                    </h2>
+                    <p class="text-base text-gray-700 mb-4 leading-relaxed">
+                        Imagine investing hundreds of thousands of euros in your dream home... only to discover you've paid 15-20% more than fair value, that there are hidden charges costing thousands in taxes or unexpected renovations, or that Spanish or French bureaucracy has stolen months of your peace of mind.
+                    </p>
+                    <p class="text-base text-gray-700 mb-4 leading-relaxed">
+                        You've scrolled through endless real estate portals, visited dozens of properties that don't fit, trusted agents who actually work for the seller (and charge double commission), or even asked friends for advice... and you always end up frustrated, exhausted, and doubting whether you've really made the best decision.
+                    </p>
+                    <p class="text-base text-gray-700 mb-5 leading-relaxed">
+                        Lost time hurts: weeks you could have dedicated to your family, your business, or simply enjoying life. Lost money hurts more: silent overpricing, hidden commissions, costly tax errors. And emotional stress hurts worst: excitement turns into anxiety, and you end up giving up or settling for less.
+                    </p>
+                    <div class="bg-navy-velvet text-white p-6 rounded-lg">
+                        <p class="text-lg font-bold mb-2">
+                            I change that forever.
+                        </p>
+                        <p class="text-base leading-relaxed">
+                            With my exclusive buyer representation, you access off-market properties no one else sees, save 10-15% real on negotiated price, eliminate legal and technical risks with thorough reviews, and recover your time and peace of mind.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- French -->
+                <div data-lang="fr">
+                    <h2 class="text-2xl font-bold text-navy-velvet mb-4 font-playfair">
+                        Le grand problème dont personne ne parle
+                    </h2>
+                    <p class="text-base text-gray-700 mb-4 leading-relaxed">
+                        Imaginez investir des centaines de milliers d'euros dans la maison de vos rêves... pour découvrir que vous avez payé 15-20% de plus que le juste prix, qu'il y a des charges cachées coûtant des milliers en taxes ou rénovations imprévues, ou que la bureaucratie espagnole ou française vous a volé des mois de tranquillité.
+                    </p>
+                    <p class="text-base text-gray-700 mb-4 leading-relaxed">
+                        Vous avez parcouru d'innombrables portails immobiliers, visité des dizaines de propriétés qui ne correspondent pas, fait confiance à des agents qui travaillent en réalité pour le vendeur (et facturent une double commission), ou même demandé conseil à des amis... et vous finissez toujours frustré, épuisé et doutant d'avoir vraiment pris la meilleure décision.
+                    </p>
+                    <p class="text-base text-gray-700 mb-5 leading-relaxed">
+                        Le temps perdu fait mal : des semaines que vous auriez pu consacrer à votre famille, votre entreprise ou simplement à profiter de la vie. L'argent perdu fait plus mal : surprix silencieux, commissions cachées, erreurs fiscales coûteuses. Et le stress émotionnel fait le plus mal : l'excitation se transforme en anxiété, et vous finissez par abandonner ou vous contenter de moins.
+                    </p>
+                    <div class="bg-navy-velvet text-white p-6 rounded-lg">
+                        <p class="text-lg font-bold mb-2">
+                            Je change cela pour toujours.
+                        </p>
+                        <p class="text-base leading-relaxed">
+                            Avec ma représentation exclusive de l'acheteur, vous accédez à des propriétés hors marché que personne d'autre ne voit, vous économisez 10-15% réels sur le prix négocié, vous éliminez les risques juridiques et techniques avec des révisions exhaustives, et vous récupérez votre temps et votre tranquillité d'esprit.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <div data-lang="es">
+                    <a href="#contacto" class="inline-block bg-navy-velvet text-white px-10 py-4 rounded-lg text-base font-bold hover:bg-golden transition shadow-lg">
+                        Reserva tu llamada gratuita de 30 minutos. Analizo tu proyecto sin compromiso.
+                    </a>
+                </div>
+                <div data-lang="en">
+                    <a href="#contacto" class="inline-block bg-navy-velvet text-white px-10 py-4 rounded-lg text-base font-bold hover:bg-golden transition shadow-lg">
+                        Book your free 30-minute call. I'll analyze your project with no commitment.
+                    </a>
+                </div>
+                <div data-lang="fr">
+                    <a href="#contacto" class="inline-block bg-navy-velvet text-white px-10 py-4 rounded-lg text-base font-bold hover:bg-golden transition shadow-lg">
+                        Réservez votre appel gratuit de 30 minutes. J'analyse votre projet sans engagement.
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Placeholder 1 -->
+    <div class="container mx-auto px-6 py-10 bg-white">
+        <div class="h-80 rounded-xl overflow-hidden shadow-md">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&h=400&fit=crop" alt="Luxury interior with golden accents" class="w-full h-full object-cover">
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="sobre-mi" class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="es">
+                Quién soy – Alexandre Copreau
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="en">
+                Who I am – Alexandre Copreau
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="fr">
+                Qui je suis – Alexandre Copreau
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="h-[400px] rounded-xl overflow-hidden shadow-md">
+                    <img src="https://i.postimg.cc/DykTWvGx/Diseno-sin-titulo-7.png" alt="Alexandre Copreau - Personal Shopper Inmobiliario" class="w-full h-full object-cover object-center">
+                </div>
+                
+                <!-- Spanish -->
+                <div class="space-y-5" data-lang="es">
+                    <p class="text-base text-gray-700 leading-relaxed">
+                        Nací en la región de Champagne, rodeado de viñedos y acuerdos de alto nivel. Durante más de una década fui comercial internacional de vinos premium: negocié con coleccionistas asiáticos, importadores europeos y clientes de lujo en todo el mundo. Aprendí a leer intenciones, a negociar con discreción absoluta, a cerrar deals donde otros se quedaban cortos, y a construir redes globales basadas en confianza y excelencia.
+                    </p>
+                    <p class="text-base text-gray-700 leading-relaxed">
+                        Hoy, esa misma pasión y expertise la canalizo al 100 % en el sector inmobiliario, como asesor en RE/MAX Action (Madrid). Vivo en Madrid, pero mi visión abarca España y Francia con profundidad única: entiendo la burocracia española (notarías, impuestos), la elegancia parisina (Haussmann, arrondissements premium), y cómo hacer de puente cultural entre ambos mercados.
+                    </p>
+                    <div class="bg-white p-5 rounded-lg border-l-4 border-golden-subtle shadow-sm">
+                        <p class="text-base font-bold text-navy-velvet leading-relaxed">
+                            A diferencia de otros personal shoppers que se limitan a un solo país o priorizan ventas rápidas, yo ofrezco representación pura del comprador + una red internacional forjada en el lujo. Resultado: clientes que cierran propiedades excepcionales con ventaja real, sin sorpresas.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- English -->
+                <div class="space-y-5" data-lang="en">
+                    <p class="text-base text-gray-700 leading-relaxed">
+                        I was born in the Champagne region, surrounded by vineyards and high-level deals. For over a decade, I was an international salesperson for premium wines: I negotiated with Asian collectors, European importers, and luxury clients worldwide. I learned to read intentions, to negotiate with absolute discretion, to close deals where others fell short, and to build global networks based on trust and excellence.
+                    </p>
+                    <p class="text-base text-gray-700 leading-relaxed">
+                        Today, I channel that same passion and expertise 100% into real estate, as an advisor at RE/MAX Action (Madrid). I live in Madrid, but my vision encompasses Spain and France with unique depth: I understand Spanish bureaucracy (notaries, taxes), Parisian elegance (Haussmann, premium arrondissements), and how to bridge culturally between both markets.
+                    </p>
+                    <div class="bg-white p-5 rounded-lg border-l-4 border-golden-subtle shadow-sm">
+                        <p class="text-base font-bold text-navy-velvet leading-relaxed">
+                            Unlike other personal shoppers who limit themselves to one country or prioritize quick sales, I offer pure buyer representation + an international network forged in luxury. Result: clients who close exceptional properties with real advantage, no surprises.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- French -->
+                <div class="space-y-5" data-lang="fr">
+                    <p class="text-base text-gray-700 leading-relaxed">
+                        Je suis né dans la région de Champagne, entouré de vignobles et d'accords de haut niveau. Pendant plus d'une décennie, j'ai été commercial international de vins premium : j'ai négocié avec des collectionneurs asiatiques, des importateurs européens et des clients de luxe du monde entier. J'ai appris à lire les intentions, à négocier avec une discrétion absolue, à conclure des affaires là où d'autres échouaient, et à construire des réseaux mondiaux basés sur la confiance et l'excellence.
+                    </p>
+                    <p class="text-base text-gray-700 leading-relaxed">
+                        Aujourd'hui, je canalise cette même passion et expertise à 100 % dans le secteur immobilier, en tant que conseiller chez RE/MAX Action (Madrid). Je vis à Madrid, mais ma vision couvre l'Espagne et la France avec une profondeur unique : je comprends la bureaucratie espagnole (notaires, impôts), l'élégance parisienne (Haussmann, arrondissements premium), et comment faire le pont culturel entre les deux marchés.
+                    </p>
+                    <div class="bg-white p-5 rounded-lg border-l-4 border-golden-subtle shadow-sm">
+                        <p class="text-base font-bold text-navy-velvet leading-relaxed">
+                            Contrairement à d'autres personal shoppers qui se limitent à un seul pays ou privilégient les ventes rapides, j'offre une représentation pure de l'acheteur + un réseau international forgé dans le luxe. Résultat : des clients qui concluent des propriétés exceptionnelles avec un avantage réel, sans surprises.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Images -->
+    <div class="container mx-auto px-6 py-12 bg-white">
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="h-72 rounded-xl overflow-hidden shadow-md">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop" alt="Luxury property Madrid" class="w-full h-full object-cover">
+            </div>
+            <div class="h-72 rounded-xl overflow-hidden shadow-md">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&h=600&fit=crop" alt="Paris Haussmann architecture" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <!-- Advantages Section -->
+    <section id="ventajas" class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="es">
+                Las ventajas reales que obtienes conmigo
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="en">
+                The real advantages you get with me
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="fr">
+                Les avantages réels que vous obtenez avec moi
+            </h2>
+            
+            <div class="space-y-6">
+                <!-- Advantage 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden hover:shadow-lg transition">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-golden rounded-full flex items-center justify-center text-white text-lg font-bold mr-6 shadow-md">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="es">Ahorro de tiempo brutal</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="en">Massive time savings</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="fr">Économie de temps massive</h3>
+                            
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                                Filtro cientos de opciones para que solo visites 3-5 propiedades perfectas. Gestiono todo el proceso: desde la búsqueda off-market hasta la entrega de llaves. Recupera cientos de horas para lo que realmente importa.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                                I filter hundreds of options so you only visit 3-5 perfect properties. I manage the entire process: from off-market search to key handover. Recover hundreds of hours for what really matters.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                                Je filtre des centaines d'options pour que vous ne visitiez que 3-5 propriétés parfaites. Je gère tout le processus : de la recherche hors marché à la remise des clés. Récupérez des centaines d'heures pour ce qui compte vraiment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advantage 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden hover:shadow-lg transition">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-golden rounded-full flex items-center justify-center text-white text-lg font-bold mr-6 shadow-md">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="es">Ahorro financiero cuantificado</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="en">Quantified financial savings</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="fr">Économies financières quantifiées</h3>
+                            
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                                Negocio agresivamente solo para ti: ahorro medio del 10-15 % sobre precio inicial (a veces más en off-market). Valoro reformas, potencial de revalorización y optimizo fiscalidad.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                                I negotiate aggressively only for you: average savings of 10-15% on initial price (sometimes more on off-market). I assess renovations, appreciation potential, and optimize taxation.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                                Je négocie agressivement uniquement pour vous : économies moyennes de 10-15% sur le prix initial (parfois plus sur le hors marché). J'évalue les rénovations, le potentiel de plus-value et j'optimise la fiscalité.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advantage 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden hover:shadow-lg transition">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-golden rounded-full flex items-center justify-center text-white text-lg font-bold mr-6 shadow-md">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="es">Seguridad absoluta y cero riesgos</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="en">Absolute security and zero risks</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="fr">Sécurité absolue et zéro risque</h3>
+                            
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                                Análisis legal, técnico y fiscal exhaustivo con equipo de expertos. Detecto defectos ocultos, cargas pendientes o problemas que un comprador normal no ve. Tu tranquilidad es mi prioridad.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                                Exhaustive legal, technical, and tax analysis with expert team. I detect hidden defects, pending charges, or problems a normal buyer wouldn't see. Your peace of mind is my priority.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                                Analyse juridique, technique et fiscale exhaustive avec une équipe d'experts. Je détecte les défauts cachés, les charges en attente ou les problèmes qu'un acheteur normal ne verrait pas. Votre tranquillité d'esprit est ma priorité.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advantage 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden hover:shadow-lg transition">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-golden rounded-full flex items-center justify-center text-white text-lg font-bold mr-6 shadow-md">
+                            4
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="es">Acceso exclusivo y discreción total</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="en">Exclusive access and total discretion</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="fr">Accès exclusif et discrétion totale</h3>
+                            
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                                Propiedades no publicadas, contactos directos con vendedores premium. Confidencialidad al nivel de mis años en vinos de lujo – ideal para inversores high-net-worth, expats o familias discretas.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                                Unlisted properties, direct contacts with premium sellers. Confidentiality at the level of my years in luxury wines – ideal for high-net-worth investors, expats, or discreet families.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                                Propriétés non publiées, contacts directs avec des vendeurs premium. Confidentialité au niveau de mes années dans les vins de luxe – idéal pour les investisseurs fortunés, les expatriés ou les familles discrètes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advantage 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden hover:shadow-lg transition">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-golden rounded-full flex items-center justify-center text-white text-lg font-bold mr-6 shadow-md">
+                            5
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="es">Inversión inteligente a largo plazo</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="en">Smart long-term investment</h3>
+                            <h3 class="text-xl font-bold text-navy-velvet mb-3 font-playfair" data-lang="fr">Investissement intelligent à long terme</h3>
+                            
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                                Te guío para maximizar retorno: flipping, alquiler turístico o hogar familiar en dos de las capitales más deseadas de Europa.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                                I guide you to maximize returns: flipping, vacation rental, or family home in two of Europe's most desirable capitals.
+                            </p>
+                            <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                                Je vous guide pour maximiser les rendements : retournement, location touristique ou maison familiale dans deux des capitales les plus prisées d'Europe.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="proceso" class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-4 text-center font-playfair" data-lang="es">
+                Mi proceso paso a paso
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-4 text-center font-playfair" data-lang="en">
+                My step-by-step process
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-4 text-center font-playfair" data-lang="fr">
+                Mon processus étape par étape
+            </h2>
+            
+            <p class="text-center text-gray-600 mb-10 text-base" data-lang="es">Transparente y sin sorpresas</p>
+            <p class="text-center text-gray-600 mb-10 text-base" data-lang="en">Transparent and with no surprises</p>
+            <p class="text-center text-gray-600 mb-10 text-base" data-lang="fr">Transparent et sans surprises</p>
+            
+            <div class="space-y-6">
+                <!-- Step 1 -->
+                <div class="flex items-start bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex-shrink-0 w-14 h-14 bg-navy-velvet text-white rounded-full flex items-center justify-center text-lg font-bold mr-6 shadow-md">
+                        1
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="es">Llamada inicial gratuita (30 minutos)</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="en">Free initial call (30 minutes)</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="fr">Appel initial gratuit (30 minutes)</h3>
+                        
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                            Entiendo tus objetivos, presupuesto, plazos y necesidades exactas.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                            I understand your goals, budget, timeline, and exact needs.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                            Je comprends vos objectifs, votre budget, vos délais et vos besoins exacts.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="flex items-start bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex-shrink-0 w-14 h-14 bg-navy-velvet text-white rounded-full flex items-center justify-center text-lg font-bold mr-6 shadow-md">
+                        2
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="es">Asesoramiento financiero y fiscal personalizado</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="en">Personalized financial and tax advice</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="fr">Conseil financier et fiscal personnalisé</h3>
+                        
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                            Mejores hipotecas, impacto fiscal, opciones España vs. Francia.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                            Best mortgages, tax impact, Spain vs. France options.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                            Meilleurs prêts hypothécaires, impact fiscal, options Espagne vs. France.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="flex items-start bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex-shrink-0 w-14 h-14 bg-navy-velvet text-white rounded-full flex items-center justify-center text-lg font-bold mr-6 shadow-md">
+                        3
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="es">Búsqueda estratégica</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="en">Strategic search</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="fr">Recherche stratégique</h3>
+                        
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                            Portales + mi red off-market exclusiva en Madrid y París.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                            Portals + my exclusive off-market network in Madrid and Paris.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                            Portails + mon réseau exclusif hors marché à Madrid et Paris.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="flex items-start bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex-shrink-0 w-14 h-14 bg-navy-velvet text-white rounded-full flex items-center justify-center text-lg font-bold mr-6 shadow-md">
+                        4
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="es">Valoración integral</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="en">Comprehensive valuation</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="fr">Évaluation complète</h3>
+                        
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                            Inspección física, análisis de valor real, potencial upside.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                            Physical inspection, real value analysis, upside potential.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                            Inspection physique, analyse de la valeur réelle, potentiel de plus-value.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="flex items-start bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex-shrink-0 w-14 h-14 bg-navy-velvet text-white rounded-full flex items-center justify-center text-lg font-bold mr-6 shadow-md">
+                        5
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="es">Negociación elite</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="en">Elite negotiation</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="fr">Négociation d'élite</h3>
+                        
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                            Bajo precio, mejoro condiciones – mi experiencia en deals internacionales marca la diferencia.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                            I lower price, improve conditions – my experience in international deals makes the difference.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                            Je baisse le prix, j'améliore les conditions – mon expérience dans les affaires internationales fait la différence.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Step 6 -->
+                <div class="flex items-start bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="flex-shrink-0 w-14 h-14 bg-navy-velvet text-white rounded-full flex items-center justify-center text-lg font-bold mr-6 shadow-md">
+                        6
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="es">Cierre seguro + soporte post-compra</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="en">Secure closing + post-purchase support</h3>
+                        <h3 class="text-xl font-bold text-navy-velvet mb-2 font-playfair" data-lang="fr">Clôture sécurisée + support après-achat</h3>
+                        
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="es">
+                            Gestión notarial, entrega, reformas si necesitas.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="en">
+                            Notarial management, handover, renovations if you need.
+                        </p>
+                        <p class="text-base text-gray-700 leading-relaxed" data-lang="fr">
+                            Gestion notariale, remise, rénovations si besoin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="es">
+                Lo que dicen mis clientes
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="en">
+                What my clients say
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-12 text-center font-playfair" data-lang="fr">
+                Ce que disent mes clients
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="es">
+                        "Alexandre negoció un 14% menos en un piso off-market en el barrio de Salamanca que llevaba meses sin venderse. Me ahorró literalmente 70.000€ y detectó problemas de humedad que el vendedor había ocultado. Su red de contactos y discreción son excepcionales."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="en">
+                        "Alexandre negotiated 14% less on an off-market apartment in the Salamanca neighborhood that had been unsold for months. He literally saved me €70,000 and detected humidity problems the seller had hidden. His network and discretion are exceptional."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="fr">
+                        "Alexandre a négocié 14% de moins sur un appartement hors marché dans le quartier de Salamanque qui n'avait pas été vendu depuis des mois. Il m'a littéralement fait économiser 70 000 € et a détecté des problèmes d'humidité que le vendeur avait cachés. Son réseau et sa discrétion sont exceptionnels."
+                    </p>
+                    <p class="font-bold text-navy-velvet" data-lang="es">– Jean-Marc D., Inversor</p>
+                    <p class="font-bold text-navy-velvet" data-lang="en">– Jean-Marc D., Investor</p>
+                    <p class="font-bold text-navy-velvet" data-lang="fr">– Jean-Marc D., Investisseur</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="es">
+                        "Compramos nuestro apartamento en el 7º arrondissement de París sin estrés gracias a Alexandre. Entendió perfectamente las diferencias legales y fiscales entre España y Francia, y nos facilitó todo el proceso notarial. Después de 3 meses de búsqueda por nuestra cuenta sin resultado, él encontró la propiedad perfecta en 2 semanas."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="en">
+                        "We bought our apartment in Paris's 7th arrondissement stress-free thanks to Alexandre. He perfectly understood the legal and tax differences between Spain and France, and facilitated the entire notarial process. After 3 months of searching on our own with no results, he found the perfect property in 2 weeks."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="fr">
+                        "Nous avons acheté notre appartement dans le 7ème arrondissement de Paris sans stress grâce à Alexandre. Il a parfaitement compris les différences juridiques et fiscales entre l'Espagne et la France, et a facilité tout le processus notarial. Après 3 mois de recherche par nous-mêmes sans résultat, il a trouvé la propriété parfaite en 2 semaines."
+                    </p>
+                    <p class="font-bold text-navy-velvet" data-lang="es">– María & Carlos R., Familia</p>
+                    <p class="font-bold text-navy-velvet" data-lang="en">– María & Carlos R., Family</p>
+                    <p class="font-bold text-navy-velvet" data-lang="fr">– María & Carlos R., Famille</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="es">
+                        "Como CEO con agenda apretada, no tenía tiempo para visitar 30 pisos. Alexandre filtró todo y solo visité 4 propiedades, todas de altísima calidad. La que compramos en Chamberí tenía un potencial de reforma que él identificó inmediatamente. Ahora vale un 25% más tras la renovación que él mismo coordinó."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="en">
+                        "As a CEO with a tight schedule, I didn't have time to visit 30 apartments. Alexandre filtered everything and I only visited 4 properties, all of the highest quality. The one we bought in Chamberí had renovation potential he identified immediately. It's now worth 25% more after the renovation he coordinated himself."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="fr">
+                        "En tant que PDG avec un agenda serré, je n'avais pas le temps de visiter 30 appartements. Alexandre a tout filtré et je n'ai visité que 4 propriétés, toutes de la plus haute qualité. Celle que nous avons achetée à Chamberí avait un potentiel de rénovation qu'il a identifié immédiatement. Elle vaut maintenant 25% de plus après la rénovation qu'il a coordonnée lui-même."
+                    </p>
+                    <p class="font-bold text-navy-velvet" data-lang="es">– Thomas M., Empresario</p>
+                    <p class="font-bold text-navy-velvet" data-lang="en">– Thomas M., Entrepreneur</p>
+                    <p class="font-bold text-navy-velvet" data-lang="fr">– Thomas M., Entrepreneur</p>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="es">
+                        "Buscábamos una inversión para alquiler turístico en Madrid. Alexandre no solo encontró un ático con terraza en Malasaña a precio justo, sino que nos asesoró sobre licencias, rentabilidad esperada y gestión. Llevamos 8 meses con ocupación del 92% gracias a su análisis de mercado."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="en">
+                        "We were looking for a vacation rental investment in Madrid. Alexandre not only found a penthouse with terrace in Malasaña at a fair price, but also advised us on licenses, expected profitability, and management. We've had 92% occupancy for 8 months thanks to his market analysis."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="fr">
+                        "Nous cherchions un investissement locatif touristique à Madrid. Alexandre a non seulement trouvé un penthouse avec terrasse à Malasaña à un prix juste, mais nous a également conseillés sur les licences, la rentabilité attendue et la gestion. Nous avons eu 92% d'occupation pendant 8 mois grâce à son analyse de marché."
+                    </p>
+                    <p class="font-bold text-navy-velvet" data-lang="es">– Sophie L., Inversora inmobiliaria</p>
+                    <p class="font-bold text-navy-velvet" data-lang="en">– Sophie L., Real estate investor</p>
+                    <p class="font-bold text-navy-velvet" data-lang="fr">– Sophie L., Investisseuse immobilière</p>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="es">
+                        "Contacté con Alexandre después de una mala experiencia con otro agente que me presionaba para cerrar rápido. La diferencia es abismal: transparencia total, sin prisas, análisis exhaustivo de cada propiedad. Me ayudó a evitar un piso con problemas estructurales graves que habría costado 40.000€ arreglar."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="en">
+                        "I contacted Alexandre after a bad experience with another agent who pressured me to close quickly. The difference is abysmal: total transparency, no rush, exhaustive analysis of each property. He helped me avoid an apartment with serious structural problems that would have cost €40,000 to fix."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="fr">
+                        "J'ai contacté Alexandre après une mauvaise expérience avec un autre agent qui me pressait de conclure rapidement. La différence est abyssale : transparence totale, pas de précipitation, analyse exhaustive de chaque propriété. Il m'a aidé à éviter un appartement avec de graves problèmes structurels qui auraient coûté 40 000 € à réparer."
+                    </p>
+                    <p class="font-bold text-navy-velvet" data-lang="es">– David K., Consultor</p>
+                    <p class="font-bold text-navy-velvet" data-lang="en">– David K., Consultant</p>
+                    <p class="font-bold text-navy-velvet" data-lang="fr">– David K., Consultant</p>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-golden">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-golden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="es">
+                        "Su experiencia en el mercado de lujo se nota en cada detalle. Nos consiguió acceso a un Haussmannien auténtico en París que nunca se publicó online. La negociación fue impecable y el proceso notarial, que nos daba miedo por ser extranjeros, fue sorprendentemente sencillo gracias a su coordinación."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="en">
+                        "His experience in the luxury market shows in every detail. He got us access to an authentic Haussmannian in Paris that was never published online. The negotiation was impeccable and the notarial process, which scared us as foreigners, was surprisingly simple thanks to his coordination."
+                    </p>
+                    <p class="text-gray-700 text-base mb-4 leading-relaxed" data-lang="fr">
+                        "Son expérience du marché du luxe se voit dans chaque détail. Il nous a obtenu l'accès à un Haussmannien authentique à Paris qui n'a jamais été publié en ligne. La négociation était impeccable et le processus notarial, qui nous faisait peur en tant qu'étrangers, était étonnamment simple grâce à sa coordination."
+                    </p>
+                    <p class="font-bold text-navy-velvet" data-lang="es">– Isabella & Marco V., Expatriados</p>
+                    <p class="font-bold text-navy-velvet" data-lang="en">– Isabella & Marco V., Expatriates</p>
+                    <p class="font-bold text-navy-velvet" data-lang="fr">– Isabella & Marco V., Expatriés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-16 px-6 bg-white border-t border-gray-200">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-6 text-center font-playfair" data-lang="es">
+                ¿Listo para comprar con ventaja real y sin riesgos?
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-6 text-center font-playfair" data-lang="en">
+                Ready to buy with real advantage and no risks?
+            </h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-velvet mb-6 text-center font-playfair" data-lang="fr">
+                Prêt à acheter avec un avantage réel et sans risques?
+            </h2>
+            
+            <p class="text-base text-center mb-8 text-gray-700 leading-relaxed max-w-3xl mx-auto" data-lang="es">
+                Déjame tus datos: nombre, email, teléfono, ciudad objetivo (Madrid o París), tipo de propiedad y presupuesto aproximado. Te llamo en menos de 24 horas para una evaluación personalizada y gratuita.
+            </p>
+            <p class="text-base text-center mb-8 text-gray-700 leading-relaxed max-w-3xl mx-auto" data-lang="en">
+                Leave me your details: name, email, phone, target city (Madrid or Paris), property type, and approximate budget. I'll call you within 24 hours for a personalized and free evaluation.
+            </p>
+            <p class="text-base text-center mb-8 text-gray-700 leading-relaxed max-w-3xl mx-auto" data-lang="fr">
+                Laissez-moi vos coordonnées : nom, email, téléphone, ville cible (Madrid ou Paris), type de propriété et budget approximatif. Je vous appelle dans les 24 heures pour une évaluation personnalisée et gratuite.
+            </p>
+            
+            <p class="text-base text-center mb-10 text-golden font-semibold" data-lang="es">
+                Sin compromiso, sin presión. Solo valor real desde el minuto uno.
+            </p>
+            <p class="text-base text-center mb-10 text-golden font-semibold" data-lang="en">
+                No commitment, no pressure. Only real value from minute one.
+            </p>
+            <p class="text-base text-center mb-10 text-golden font-semibold" data-lang="fr">
+                Sans engagement, sans pression. Seulement de la valeur réelle dès la première minute.
+            </p>
+            
+            <form class="space-y-5 bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <span data-lang="es">Nombre</span>
+                        <span data-lang="en">Name</span>
+                        <span data-lang="fr">Nom</span>
+                    </label>
+                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 focus:ring-2 focus:ring-golden focus:border-transparent outline-none font-nunito" placeholder="">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">Email</label>
+                    <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 focus:ring-2 focus:ring-golden focus:border-transparent outline-none font-nunito" placeholder="">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <span data-lang="es">Teléfono</span>
+                        <span data-lang="en">Phone</span>
+                        <span data-lang="fr">Téléphone</span>
+                    </label>
+                    <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 focus:ring-2 focus:ring-golden focus:border-transparent outline-none font-nunito" placeholder="+34 600 000 000">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <span data-lang="es">Mensaje (ciudad, tipo de propiedad, presupuesto)</span>
+                        <span data-lang="en">Message (city, property type, budget)</span>
+                        <span data-lang="fr">Message (ville, type de propriété, budget)</span>
+                    </label>
+                    <textarea required rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 focus:ring-2 focus:ring-golden focus:border-transparent outline-none font-nunito" placeholder=""></textarea>
+                </div>
+                
+                <button type="submit" class="w-full bg-navy-velvet text-white px-8 py-4 rounded-lg text-base font-bold hover:bg-golden transition shadow-md">
+                    <span data-lang="es">Enviar</span>
+                    <span data-lang="en">Send</span>
+                    <span data-lang="fr">Envoyer</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 text-gray-700 py-12 px-6 border-t border-gray-200">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center space-y-4">
+                <h3 class="text-2xl font-bold text-navy-velvet font-playfair">Alexandre Copreau</h3>
+                <p class="text-base text-gray-600" data-lang="es">Personal Shopper Inmobiliario Exclusivo | RE/MAX Action Madrid</p>
+                <p class="text-base text-gray-600" data-lang="en">Exclusive Real Estate Personal Shopper | RE/MAX Action Madrid</p>
+                <p class="text-base text-gray-600" data-lang="fr">Personal Shopper Immobilier Exclusif | RE/MAX Action Madrid</p>
+                <div class="space-y-2 text-base">
+                    <p>Tel: <a href="tel:+34613042740" class="text-golden hover:text-golden-subtle transition font-semibold">+34 613 042 740</a></p>
+                    <p>Email: <a href="mailto:alexandre.copreau@remax.es" class="text-golden hover:text-golden-subtle transition font-semibold">alexandre.copreau@remax.es</a></p>
+                </div>
+                <div class="pt-6 border-t border-gray-300 mt-6">
+                    <p class="text-sm text-gray-600" data-lang="es">
+                        Representación 100 % del comprador. Discreción y excelencia garantizadas en España y Francia.
+                    </p>
+                    <p class="text-sm text-gray-600" data-lang="en">
+                        100% buyer representation. Discretion and excellence guaranteed in Spain and France.
+                    </p>
+                    <p class="text-sm text-gray-600" data-lang="fr">
+                        Représentation 100% de l'acheteur. Discrétion et excellence garanties en Espagne et en France.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Language Switcher Script -->
+    <script>
+        // Set default language to Spanish
+        let currentLang = 'es';
+        
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Hide all language elements
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.classList.remove('active', 'inline');
+            });
+            
+            // Show elements for selected language
+            document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+                if (el.tagName === 'A' || el.tagName === 'BUTTON' || el.tagName === 'LABEL') {
+                    el.classList.add('inline');
+                }
+            });
+            
+            // Update language button active states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`lang-${lang}`).classList.add('active');
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+        
+        // Initialize with Spanish on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            changeLanguage('es');
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
